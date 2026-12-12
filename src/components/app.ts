@@ -59,7 +59,7 @@ export interface FoodRow {
 
 // noinspection TypeScriptUnresolvedFunction
 export class App {
-	version = '1.9';
+	version = '1.10';
 
 	localStorageJsonName = "valheim-food";
 
