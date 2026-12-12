@@ -6,8 +6,8 @@
     "mountain",
     "plains",
     "mistlands",
-	"ashlands",
-	"-"
+    "ashlands",
+    "-"
   ],
   "resourceTiers": [
     [
@@ -25,6 +25,7 @@
       "perch"
     ],
     [
+      "bear meat",
       "blueberries",
       "carrot",
       "yellow mushroom",
@@ -82,6 +83,17 @@
       "volture meat",
       "asksvin tail",
       "bonemaw meat"
+    ],
+    [
+      "moose meat",
+      "lingonberries",
+      "poteitr",
+      "kale",
+      "oats",
+      "oat flour",
+      "oat milk",
+      "seal blubber",
+      "ice"
     ]
   ],
   "food": {
