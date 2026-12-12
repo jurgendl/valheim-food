@@ -6,7 +6,8 @@
     "mountain",
     "plains",
     "mistlands",
-    "ashlands"
+	"ashlands",
+	"-"
   ],
   "resourceTiers": [
     [
@@ -1156,8 +1157,8 @@
         "scale hide": 0.33
       }
     },
-    "mushrooms galore à la mistlands": {
-      "name": "mushrooms galore à la mistlands",
+    "mushrooms galore � la mistlands": {
+      "name": "mushrooms galore � la mistlands",
       "tier": 6,
       "starred": true,
       "hp": 65,

@@ -27,7 +27,8 @@ class VHData {
 		"mountain", //4
 		"plains", //5
 		"mistlands", //6
-		"ashlands"//7
+		"ashlands",//7
+		"-"//8
 	];
 
 	resourceTiers: string[][] = [
