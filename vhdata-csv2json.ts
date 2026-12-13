@@ -65,35 +65,33 @@ class VHData {
 				}
 			})
 			.on('data', (row: any) => {
-				//console.log(row);
+				console.log(row);
+				console.log(row.name);
 
 				const food = new Food();
 
-				// 0 "name"
 				food.name = row.name;
 				data.food[food.name!] = food;
 
-				// 1 "T"
 				food.tier = parseInt(row.T);
 
-				// 2 "*"
 				food.starred = row['*'] === '*';
 
-				// 3 "hp"
-				// 4 "hpS"
 				const hp = row.hp;
-				if (hp !== null && hp !== undefined && hp.trim() !== '') {
+				if (hp !== null && hp !== undefined && hp.trim() !== '' && hp.trim() !== '0') {
 					food.hp = parseInt(hp);
 				}
 
-				// 5 "sta"
-				// 6 "staS"
 				const stamina = row.sta;
-				if (stamina !== null && stamina !== undefined && stamina.trim() !== '') {
+				if (stamina !== null && stamina !== undefined && stamina.trim() !== '' && stamina.trim() !== '0') {
 					food.stamina = parseInt(stamina);
 				}
 
-				// 7 "type"
+				const eitr = row.eitr;
+				if (eitr !== null && eitr !== undefined && eitr.trim() !== '' && eitr.trim() !== '0') {
+					food.eitr = parseInt(eitr);
+				}
+
 				const type: string = row.type
 				if (type.charAt(0) == "y") food.type = 'yellow';
 				else if (type.charAt(0) == "w") food.type = 'white';
@@ -103,20 +101,13 @@ class VHData {
 				else if (type.charAt(0) == "f") food.type = 'feast';
 				else throw new Error(`Invalid type ${type}`);
 
-				// 7 "eitr"
-				if (type.includes(':')) food.eitr = parseInt(type.split(':')[1].trim());
-				else food.eitr = 0;
-
-
-				// 8 "hp/s"
 				const hpPerSecond = row['hp/s'];
-				if (hpPerSecond !== null && hpPerSecond !== undefined && hpPerSecond.trim() !== '') {
+				if (hpPerSecond !== null && hpPerSecond !== undefined && hpPerSecond.trim() !== '' && hpPerSecond.trim() !== '0') {
 					food.hpPerSecond = parseInt(hpPerSecond);
 				}
 
-				// 9 "m"
 				const durationInMinutes = row.m;
-				if (durationInMinutes !== null && durationInMinutes !== undefined && durationInMinutes.trim() !== '') {
+				if (durationInMinutes !== null && durationInMinutes !== undefined && durationInMinutes.trim() !== '' && durationInMinutes.trim() !== '0') {
 					if (durationInMinutes.includes(',')) {
 						food.durationInMinutes = parseFloat(durationInMinutes.replace(',', '.'));
 					} else if (durationInMinutes.includes('.')) {
@@ -137,7 +128,8 @@ class VHData {
 						food.resources[header] = parseFloat(val);
 					}
 				}
-				//console.log(food);
+
+				console.log(food);
 			})
 			.on('end', () => {
 				//console.log(data);
