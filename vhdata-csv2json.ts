@@ -5,6 +5,8 @@
 const fs = require('fs');
 // @ts-ignore
 const csv = require('csv-parser');
+// @ts-ignore
+const { Readable } = require('stream');
 
 class Food {
 	name: string | undefined;
@@ -52,12 +54,17 @@ class VHData {
 		const data = new VHData();
 		//console.log(data);
 		const csvHeaders: string[] = [];
-		fs.createReadStream(`./src/valheim-food.csv`).pipe(csv())
+		// the PowerShell export (Set-Content -Encoding UTF8) writes a UTF-8 BOM;
+		// csv-parser does not strip it, which turns the first header into '﻿"name"' (row.name undefined)
+		const csvText: string = fs.readFileSync(`./src/valheim-food.csv`, 'utf8').replace(/^﻿/, '');
+		Readable.from([csvText]).pipe(csv({ mapHeaders: ({ header }: { header: string }) => header.trim() }))
 			.on('headers', (headers: any) => {
-				// Assuming headers are processed here if needed
+				// every column after "m" (duration in minutes) is a resource
+				const firstResourceIndex = headers.indexOf('m') + 1;
+				if (firstResourceIndex === 0) throw new Error(`Column "m" not found in headers: ${headers}`);
 				let i = 0;
 				for (const header of headers) {
-					if (i >= 10) {
+					if (i >= firstResourceIndex) {
 						//console.log(`${header}`);
 						csvHeaders.push(header);
 					}
@@ -120,8 +127,8 @@ class VHData {
 				data.food[food.name!] = food;
 
 				for (const header of csvHeaders) {
-					let val = `${row[header]}`;
-					if (val && val.trim() !== '') {
+					let val = row[header];
+					if (val !== null && val !== undefined && val.trim() !== '') {
 						if (val.toString().includes(',')) {
 							val = val.toString().replace(',', '.');
 						}
