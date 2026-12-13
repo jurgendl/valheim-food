@@ -75,7 +75,7 @@ export class App {
 		[5, '#ffdbb6'],//plains
 		[6, '#ffc2c2'],//mistlands
 		[7, '#dccbff'],//ashlands
-		[8, '#ffffff'],//
+		[8, '#ffffff'],//deep north
 	]);
 
 	resources: string[] = [];
@@ -451,7 +451,7 @@ export class App {
 			hozAlign: "center"
 		});
 		infoGroupColumDef.columns?.push({
-			title: "<span title='(HP + stamina + Eitr) * duration'>Score</span>",
+			title: "<span title='(HP + Stamina + Eitr) * duration'>Score</span>",
 			field: "score",
 			sorter: "number",
 			headerVertical: true,
